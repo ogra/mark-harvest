@@ -1,5 +1,23 @@
 # Changes
 
+## 0.1.2
+
+### Features
+
+- Added a "Download as Markdown" button to the popup (`popup.html`, `src/popup/popup.ts`).
+  - The button is disabled until content has been harvested successfully.
+  - After a harvest, the Markdown (including the optional prefix/suffix) is stored as a Blob URL
+    and can be saved as a `.md` file named `clip_<ISO timestamp>.md`.
+  - The previous Blob URL is revoked whenever a new harvest completes.
+  - Clipboard copying behaves as before.
+
+### Chore
+
+- Bumped the version to `0.1.2` in `package.json` and `public/manifest.json`.
+- `.gitignore`: added `*.crx` and `*.pem` (Chrome extension package and signing key files).
+- Reformatted `popup.html` and `src/popup/popup.ts` (Prettier style: double quotes, trailing commas,
+  re-indentation). No functional changes besides the download feature.
+
 ## 0.1.1
 
 ### Dependencies
